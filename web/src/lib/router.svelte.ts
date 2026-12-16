@@ -32,7 +32,7 @@ window.addEventListener('popstate', () => {
 
 // Intercept plain in-app link clicks so we don't reload the page.
 document.addEventListener('click', (e) => {
-  const a = (e.target as HTMLElement)?.closest?.('a[data-link]') as HTMLAnchorElement | null;
+  const a = (e.target as HTMLElement)?.closest?.('a[data-link]:not([data-link="false"])') as HTMLAnchorElement | null;
   if (!a) return;
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const href = a.getAttribute('href');
